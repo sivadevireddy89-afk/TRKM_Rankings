@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sivadevireddy89-afk.github.io/TRKM_Rankings/sitemap.xml
