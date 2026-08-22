@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRKM World University Rankings</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="navbar container">
+            <div class="logo">
+                <img src="images/logo.png" alt="TRKM Rankings" style="height: 40px; width: auto;">
+                        </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="rankings.html">Rankings</a></li>
+                    <li><a href="methodology.html">Methodology</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <div class="theme-toggle">
+                <button id="themeToggle" class="theme-btn" aria-label="Toggle dark mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content container">
+            <h1>Evaluating Global Higher Education</h1>
+            <p>Discover top-performing institutions based on Teaching, Research, and Knowledge Mission metrics.</p>
+            <div class="cta-buttons">
+                <a href="rankings.html" class="btn btn-primary">View Rankings</a>
+                <a href="methodology.html" class="btn btn-secondary">Our Methodology</a>
+            </div>
+            <div class="search-box">
+                <input type="text" id="rankingSearch" placeholder="Search universities or countries...">
+                <button><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">2,500+</div>
+                <div class="stat-label">Universities Ranked</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">104</div>
+                <div class="stat-label">Countries Covered</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">15</div>
+                <div class="stat-label">Years of Excellence</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">98%</div>
+                <div class="stat-label">Global Recognition</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="rankings" class="rankings-section container">
+        <div class="section-header">
+            <h2>Top 5 World University Rankings</h2>
+            <p class="section-subtitle">Leading institutions in global higher education</p>
+            <a href="rankings.html" class="view-all-link">View Full Rankings <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="table-container">
+            <table id="rankingsTable">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>University</th>
+                        <th>Location</th>
+                        <th>Teaching Score</th>
+                        <th>Research Score</th>
+                        <th>Overall Score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="rank-badge rank-1">1</td>
+                        <td class="uni-name">Harvard University</td>
+                        <td><i class="fa-solid fa-location-dot"></i> USA</td>
+                        <td>98.5</td>
+                        <td>99.2</td>
+                        <td><strong>98.9</strong></td>
+                    </tr>
+                    <tr>
+                        <td class="rank-badge rank-2">2</td>
+                        <td class="uni-name">University of Oxford</td>
+                        <td><i class="fa-solid fa-location-dot"></i> UK</td>
+                        <td>97.9</td>
+                        <td>98.4</td>
+                        <td><strong>98.2</strong></td>
+                    </tr>
+                    <tr>
+                        <td class="rank-badge rank-3">3</td>
+                        <td class="uni-name">Stanford University</td>
+                        <td><i class="fa-solid fa-location-dot"></i> USA</td>
+                        <td>96.8</td>
+                        <td>97.5</td>
+                        <td><strong>97.2</strong></td>
+                    </tr>
+                    <tr>
+                        <td class="rank-badge">4</td>
+                        <td class="uni-name">MIT</td>
+                        <td><i class="fa-solid fa-location-dot"></i> USA</td>
+                        <td>95.4</td>
+                        <td>96.9</td>
+                        <td><strong>96.2</strong></td>
+                    </tr>
+                    <tr>
+                        <td class="rank-badge">5</td>
+                        <td class="uni-name">University of Cambridge</td>
+                        <td><i class="fa-solid fa-location-dot"></i> UK</td>
+                        <td>94.8</td>
+                        <td>95.2</td>
+                        <td><strong>95.0</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="methodology" class="methodology-section">
+        <div class="container">
+            <h2>Our Core Pillars</h2>
+            <p class="section-subtitle">How we calculate the TRKM World University Rankings</p>
+            <div class="pillars-grid">
+                <div class="pillar-card">
+                    <div class="icon-wrapper"><i class="fa-solid fa-chalkboard-user"></i></div>
+                    <h3>Teaching</h3>
+                    <p>Assessing the learning environment, student-to-staff ratios, and institutional reputation for educational excellence.</p>
+                    <div class="pillar-weight">Weight: 30%</div>
+                </div>
+                <div class="pillar-card">
+                    <div class="icon-wrapper"><i class="fa-solid fa-microscope"></i></div>
+                    <h3>Research</h3>
+                    <p>Measuring volume, income, and global reputation alongside research influence via citation impact metrics.</p>
+                    <div class="pillar-weight">Weight: 40%</div>
+                </div>
+                <div class="pillar-card">
+                    <div class="icon-wrapper"><i class="fa-solid fa-lightbulb"></i></div>
+                    <h3>Knowledge Mission</h3>
+                    <p>Evaluating innovation, industry knowledge transfer, patents, and cross-disciplinary academic contributions.</p>
+                    <div class="pillar-weight">Weight: 30%</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section container">
+        <h2>Why TRKM Rankings?</h2>
+        <div class="features-grid">
+            <div class="feature-item">
+                <i class="fa-solid fa-check-circle"></i>
+                <h3>Data-Driven Approach</h3>
+                <p>Rigorous methodology using verified institutional data and global surveys.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-check-circle"></i>
+                <h3>Global Perspective</h3>
+                <p>Covering institutions across 104 countries with regional insights.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-check-circle"></i>
+                <h3>Transparent Metrics</h3>
+                <p>Clear, published methodology ensuring accountability and trust.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-check-circle"></i>
+                <h3>Industry Recognition</h3>
+                <p>Trusted by governments, institutions, and employers worldwide.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Signup -->
+    <section class="newsletter-section">
+        <div class="newsletter-content">
+            <h3>Stay Updated with TRKM Rankings</h3>
+            <p>Subscribe to our newsletter for the latest university rankings, methodology updates, and higher education insights.</p>
+            <form class="newsletter-form" id="newsletterForm">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+            <div class="newsletter-success" id="newsletterSuccess">
+                <i class="fa-solid fa-check-circle"></i> Thank you for subscribing!
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fa-solid fa-graduation-cap"></i> <span>TRKM</span> Rankings
+                    </div>
+                    <p>The most trusted source for global university rankings based on Teaching, Research, and Knowledge Mission.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="rankings.html">Rankings</a></li>
+                        <li><a href="methodology.html">Methodology</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Data Center</a></li>
+                        <li><a href="#">Publications</a></li>
+                        <li><a href="#">Press Releases</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect With Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 TRKM (Teaching, Research and Knowledge Mission). All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+</body>
+</html>
