@@ -665,15 +665,18 @@ document.addEventListener('DOMContentLoaded', () => {
     // Coming Soon Page Functionality
     const countdownElement = document.getElementById('countdown');
     if (countdownElement) {
-        // Set launch date to 30 days from now
-        const launchDate = new Date();
-        launchDate.setDate(launchDate.getDate() + 30);
-
+        const launchDate = Date.parse(countdownElement.dataset.launchDate);
+        const countdownUnits = {
+            days: countdownElement.querySelector('#days'),
+            hours: countdownElement.querySelector('#hours'),
+            minutes: countdownElement.querySelector('#minutes'),
+            seconds: countdownElement.querySelector('#seconds')
+        };
         let previousValues = { days: '', hours: '', minutes: '', seconds: '' };
+        let countdownTimer;
 
         function updateCountdown() {
-            const now = new Date().getTime();
-            const distance = launchDate.getTime() - now;
+            const distance = Math.max(launchDate - Date.now(), 0);
 
             const days = Math.floor(distance / (1000 * 60 * 60 * 24));
             const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
@@ -686,45 +689,38 @@ document.addEventListener('DOMContentLoaded', () => {
             const secondsStr = String(seconds).padStart(2, '0');
 
             // Update with animation if value changed
-            const daysEl = document.getElementById('days');
-            const hoursEl = document.getElementById('hours');
-            const minutesEl = document.getElementById('minutes');
-            const secondsEl = document.getElementById('seconds');
+            const values = {
+                days: daysStr,
+                hours: hoursStr,
+                minutes: minutesStr,
+                seconds: secondsStr
+            };
 
-            if (daysStr !== previousValues.days) {
-                daysEl.classList.add('changing');
-                setTimeout(() => daysEl.classList.remove('changing'), 300);
-            }
-            if (hoursStr !== previousValues.hours) {
-                hoursEl.classList.add('changing');
-                setTimeout(() => hoursEl.classList.remove('changing'), 300);
-            }
-            if (minutesStr !== previousValues.minutes) {
-                minutesEl.classList.add('changing');
-                setTimeout(() => minutesEl.classList.remove('changing'), 300);
-            }
-            if (secondsStr !== previousValues.seconds) {
-                secondsEl.classList.add('changing');
-                setTimeout(() => secondsEl.classList.remove('changing'), 300);
-            }
+            Object.entries(values).forEach(([unit, value]) => {
+                const element = countdownUnits[unit];
+                if (value !== previousValues[unit]) {
+                    element.classList.add('changing');
+                    setTimeout(() => element.classList.remove('changing'), 300);
+                }
+                element.textContent = value;
+            });
 
-            daysEl.textContent = daysStr;
-            hoursEl.textContent = hoursStr;
-            minutesEl.textContent = minutesStr;
-            secondsEl.textContent = secondsStr;
+            previousValues = values;
 
-            previousValues = { days: daysStr, hours: hoursStr, minutes: minutesStr, seconds: secondsStr };
-
-            if (distance < 0) {
-                document.getElementById('days').textContent = '00';
-                document.getElementById('hours').textContent = '00';
-                document.getElementById('minutes').textContent = '00';
-                document.getElementById('seconds').textContent = '00';
+            if (distance === 0) {
+                clearInterval(countdownTimer);
+                countdownElement.setAttribute('aria-label', 'The launch countdown has ended');
             }
         }
 
-        updateCountdown();
-        setInterval(updateCountdown, 1000);
+        if (Number.isNaN(launchDate)) {
+            countdownElement.hidden = true;
+        } else {
+            updateCountdown();
+            if (launchDate > Date.now()) {
+                countdownTimer = setInterval(updateCountdown, 1000);
+            }
+        }
     }
 
     // Notify Form for Coming Soon Page
